@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://blwa8j2div67m"]
+
+[ext_resource type="PackedScene" uid="uid://dk5x5kob1hs6c" path="res://wall.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://qjrgjwvfelux" path="res://ball.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cpnd0goqo0jqu" path="res://pin.tscn" id="3_h2yge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n50pb"]
+size = Vector2(530, 27)
+
+[node name="Main" type="Node2D" unique_id=736660850]
+
+[node name="RigidBody2D" parent="." unique_id=290157148 instance=ExtResource("2_h2yge")]
+position = Vector2(548, 65)
+
+[node name="Wall" parent="." unique_id=623060275 instance=ExtResource("1_0xm2m")]
+position = Vector2(576, 648)
+
+[node name="Wall2" parent="." unique_id=1404357443 instance=ExtResource("1_0xm2m")]
+position = Vector2(576, 0)
+
+[node name="Wall3" parent="." unique_id=54194252 instance=ExtResource("1_0xm2m")]
+position = Vector2(0, 324)
+rotation = 1.5707964
+
+[node name="Wall4" parent="." unique_id=1867425778 instance=ExtResource("1_0xm2m")]
+position = Vector2(1152, 324)
+rotation = 1.5707964
+
+[node name="Area2D" type="Area2D" parent="." unique_id=127764477]
+position = Vector2(350, 579)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=496792666]
+position = Vector2(25, 0)
+shape = SubResource("RectangleShape2D_n50pb")
+
+[node name="Pin" parent="." unique_id=319122108 instance=ExtResource("3_h2yge")]
+position = Vector2(100, 550)
+
+[node name="Pin2" parent="." unique_id=111829010 instance=ExtResource("3_h2yge")]
+position = Vector2(150, 550)
+
+[node name="Pin3" parent="." unique_id=388709153 instance=ExtResource("3_h2yge")]
+position = Vector2(200, 550)
+
+[node name="Pin4" parent="." unique_id=1517197316 instance=ExtResource("3_h2yge")]
+position = Vector2(250, 550)
+
+[node name="Pin5" parent="." unique_id=1688162281 instance=ExtResource("3_h2yge")]
+position = Vector2(300, 550)
+
+[node name="Pin6" parent="." unique_id=935748236 instance=ExtResource("3_h2yge")]
+position = Vector2(350, 550)
+
+[node name="Pin7" parent="." unique_id=900907852 instance=ExtResource("3_h2yge")]
+position = Vector2(400, 550)
+
+[node name="Pin8" parent="." unique_id=1771152073 instance=ExtResource("3_h2yge")]
+position = Vector2(450, 550)
+
+[node name="Pin9" parent="." unique_id=119058087 instance=ExtResource("3_h2yge")]
+position = Vector2(500, 550)
+
+[node name="Pin10" parent="." unique_id=2038972387 instance=ExtResource("3_h2yge")]
+position = Vector2(550, 550)
+
+[node name="Pin11" parent="." unique_id=1676571077 instance=ExtResource("3_h2yge")]
+position = Vector2(600, 550)
+
+[node name="Pin12" parent="." unique_id=2099007388 instance=ExtResource("3_h2yge")]
+position = Vector2(650, 550)

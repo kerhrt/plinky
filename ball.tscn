@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://qjrgjwvfelux"]
+
+[ext_resource type="Texture2D" uid="uid://dqgoniow3bmq5" path="res://Assets/[CITYPNG.COM]Dragon Ball Z DBZ Crystal Ball 1 Star PNG - 2000x2000.png" id="1_x8fbi"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0xm2m"]
+bounce = 0.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_41u45"]
+radius = 8.75
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=290157148]
+physics_material_override = SubResource("PhysicsMaterial_0xm2m")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1356523748]
+scale = Vector2(0.011874999, 0.011874999)
+texture = ExtResource("1_x8fbi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1046005450]
+position = Vector2(0.27, 0.05)
+shape = SubResource("CircleShape2D_41u45")

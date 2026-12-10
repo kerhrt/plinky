@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cpnd0goqo0jqu"]
+
+[ext_resource type="Texture2D" uid="uid://ch2tkx41s54d2" path="res://Assets/circle-512.png" id="1_sl1jc"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_xxgf6"]
+rough = true
+bounce = 0.3
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aubd6"]
+radius = 3.5186849
+
+[node name="Pin" type="StaticBody2D" unique_id=623060275]
+physics_material_override = SubResource("PhysicsMaterial_xxgf6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=774071219]
+scale = Vector2(0.013671875, 0.013671875)
+texture = ExtResource("1_sl1jc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=561085153]
+position = Vector2(0.03, 0)
+shape = SubResource("CircleShape2D_aubd6")

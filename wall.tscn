@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dk5x5kob1hs6c"]
+
+[ext_resource type="Texture2D" uid="uid://ccuotdia6esg1" path="res://Assets/icon.svg" id="1_xxgf6"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_xxgf6"]
+rough = true
+bounce = 0.3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hgol0"]
+size = Vector2(1151.947, 15.000616)
+
+[node name="Wall" type="StaticBody2D" unique_id=623060275]
+physics_material_override = SubResource("PhysicsMaterial_xxgf6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=774071219]
+scale = Vector2(9, 0.1171875)
+texture = ExtResource("1_xxgf6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=561085153]
+position = Vector2(0.0121154785, 0.0003080368)
+shape = SubResource("RectangleShape2D_hgol0")
