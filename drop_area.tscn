@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bv71b3ccfhc1e"]
+
+[ext_resource type="Script" uid="uid://daqu2vic608yw" path="res://drop_area.gd" id="1_5k7wk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n50pb"]
+size = Vector2(37.5, 27)
+
+[node name="DropArea" type="Area2D" unique_id=490721649 groups=["drop_areas"]]
+collision_mask = 3
+script = ExtResource("1_5k7wk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=692099029]
+shape = SubResource("RectangleShape2D_n50pb")
+
+[node name="Label" type="Label" parent="." unique_id=2052917314]
+offset_right = 1.0
+offset_bottom = 23.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

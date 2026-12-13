@@ -1,16 +1,35 @@
 [gd_scene format=3 uid="uid://blwa8j2div67m"]
 
 [ext_resource type="PackedScene" uid="uid://dk5x5kob1hs6c" path="res://wall.tscn" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://dgnqpf7b2esna" path="res://main.gd" id="1_272bh"]
 [ext_resource type="PackedScene" uid="uid://qjrgjwvfelux" path="res://ball.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bv71b3ccfhc1e" path="res://drop_area.tscn" id="3_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://cpnd0goqo0jqu" path="res://pin.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://6d5lxw6p46wy" path="res://boundary.tscn" id="5_272bh"]
+[ext_resource type="Script" uid="uid://xpb57irtreb6" path="res://manager.gd" id="6_272bh"]
+[ext_resource type="AudioStream" uid="uid://b1srs55wvys7j" path="res://Assets/Sound/Ghetto Smosh Sound Effect.mp3" id="8_5vw27"]
+[ext_resource type="AudioStream" uid="uid://c0mc2hxqsiom6" path="res://Assets/Sound/Ghetto Smosh Sound Effect 2.mp3" id="9_kek77"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n50pb"]
-size = Vector2(530, 27)
+size = Vector2(100, 100)
 
-[node name="Main" type="Node2D" unique_id=736660850]
+[node name="Main" type="Node2D" unique_id=736660850 node_paths=PackedStringArray("money_label", "cooldown_label", "drop_ball_player", "crazy_mode_player", "drop_ball_timer", "crazy_mode_timer")]
+script = ExtResource("1_272bh")
+money_label = NodePath("MoneyLabel")
+cooldown_label = NodePath("CooldownLabel")
+drop_ball_player = NodePath("DropBallPlayer")
+crazy_mode_player = NodePath("CrazyModePlayer")
+drop_ball_timer = NodePath("DropBallTimer")
+crazy_mode_timer = NodePath("CrazyModeTimer")
+
+[node name="SpawnArea" type="Area2D" parent="." unique_id=123084433]
+position = Vector2(374, 65)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnArea" unique_id=1911806846]
+shape = SubResource("RectangleShape2D_n50pb")
 
 [node name="RigidBody2D" parent="." unique_id=290157148 instance=ExtResource("2_h2yge")]
-position = Vector2(548, 65)
+position = Vector2(374, 65)
 
 [node name="Wall" parent="." unique_id=623060275 instance=ExtResource("1_0xm2m")]
 position = Vector2(576, 648)
@@ -26,45 +45,333 @@ rotation = 1.5707964
 position = Vector2(1152, 324)
 rotation = 1.5707964
 
-[node name="Area2D" type="Area2D" parent="." unique_id=127764477]
-position = Vector2(350, 579)
+[node name="DropArea" parent="." unique_id=490721649 instance=ExtResource("3_1bvp3")]
+position = Vector2(125, 579)
+quantifier_value = 10.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=496792666]
-position = Vector2(25, 0)
-shape = SubResource("RectangleShape2D_n50pb")
+[node name="DropArea2" parent="DropArea" unique_id=441718172 instance=ExtResource("3_1bvp3")]
+position = Vector2(50, 0)
+
+[node name="DropArea3" parent="DropArea" unique_id=1929028803 instance=ExtResource("3_1bvp3")]
+position = Vector2(100, 0)
+quantifier_value = 1.5
+
+[node name="DropArea4" parent="DropArea" unique_id=1570788764 instance=ExtResource("3_1bvp3")]
+position = Vector2(150, 0)
+quantifier_value = 1.0
+
+[node name="DropArea5" parent="DropArea" unique_id=110630040 instance=ExtResource("3_1bvp3")]
+position = Vector2(200, 0)
+quantifier_value = 0.5
+
+[node name="DropArea6" parent="DropArea" unique_id=474984389 instance=ExtResource("3_1bvp3")]
+position = Vector2(250, 0)
+quantifier_value = 0.25
+
+[node name="DropArea7" parent="DropArea" unique_id=1063196854 instance=ExtResource("3_1bvp3")]
+position = Vector2(300, 0)
+quantifier_value = 0.5
+
+[node name="DropArea8" parent="DropArea" unique_id=542221333 instance=ExtResource("3_1bvp3")]
+position = Vector2(350, 0)
+quantifier_value = 1.0
+
+[node name="DropArea9" parent="DropArea" unique_id=1555536259 instance=ExtResource("3_1bvp3")]
+position = Vector2(400, 0)
+quantifier_value = 1.5
+
+[node name="DropArea10" parent="DropArea" unique_id=620256084 instance=ExtResource("3_1bvp3")]
+position = Vector2(450, 0)
+
+[node name="DropArea11" parent="DropArea" unique_id=1507054761 instance=ExtResource("3_1bvp3")]
+position = Vector2(500, 0)
+quantifier_value = 10.0
+
+[node name="Boundary" parent="." unique_id=1281695018 instance=ExtResource("5_272bh")]
+position = Vector2(50, 400)
+
+[node name="Boundary2" parent="." unique_id=935282092 instance=ExtResource("5_272bh")]
+position = Vector2(375, 620)
+rotation = -1.5707964
+
+[node name="Boundary3" parent="." unique_id=2005380755 instance=ExtResource("5_272bh")]
+position = Vector2(700, 400)
 
 [node name="Pin" parent="." unique_id=319122108 instance=ExtResource("3_h2yge")]
 position = Vector2(100, 550)
 
-[node name="Pin2" parent="." unique_id=111829010 instance=ExtResource("3_h2yge")]
-position = Vector2(150, 550)
+[node name="Pin2" parent="Pin" unique_id=111829010 instance=ExtResource("3_h2yge")]
+position = Vector2(50, 0)
 
-[node name="Pin3" parent="." unique_id=388709153 instance=ExtResource("3_h2yge")]
-position = Vector2(200, 550)
+[node name="Pin3" parent="Pin" unique_id=388709153 instance=ExtResource("3_h2yge")]
+position = Vector2(100, 0)
 
-[node name="Pin4" parent="." unique_id=1517197316 instance=ExtResource("3_h2yge")]
-position = Vector2(250, 550)
+[node name="Pin4" parent="Pin" unique_id=1517197316 instance=ExtResource("3_h2yge")]
+position = Vector2(150, 0)
 
-[node name="Pin5" parent="." unique_id=1688162281 instance=ExtResource("3_h2yge")]
-position = Vector2(300, 550)
+[node name="Pin5" parent="Pin" unique_id=1688162281 instance=ExtResource("3_h2yge")]
+position = Vector2(200, 0)
 
-[node name="Pin6" parent="." unique_id=935748236 instance=ExtResource("3_h2yge")]
-position = Vector2(350, 550)
+[node name="Pin6" parent="Pin" unique_id=935748236 instance=ExtResource("3_h2yge")]
+position = Vector2(250, 0)
 
-[node name="Pin7" parent="." unique_id=900907852 instance=ExtResource("3_h2yge")]
-position = Vector2(400, 550)
+[node name="Pin7" parent="Pin" unique_id=900907852 instance=ExtResource("3_h2yge")]
+position = Vector2(300, 0)
 
-[node name="Pin8" parent="." unique_id=1771152073 instance=ExtResource("3_h2yge")]
-position = Vector2(450, 550)
+[node name="Pin8" parent="Pin" unique_id=1771152073 instance=ExtResource("3_h2yge")]
+position = Vector2(350, 0)
 
-[node name="Pin9" parent="." unique_id=119058087 instance=ExtResource("3_h2yge")]
-position = Vector2(500, 550)
+[node name="Pin9" parent="Pin" unique_id=119058087 instance=ExtResource("3_h2yge")]
+position = Vector2(400, 0)
 
-[node name="Pin10" parent="." unique_id=2038972387 instance=ExtResource("3_h2yge")]
-position = Vector2(550, 550)
+[node name="Pin10" parent="Pin" unique_id=2038972387 instance=ExtResource("3_h2yge")]
+position = Vector2(450, 0)
 
-[node name="Pin11" parent="." unique_id=1676571077 instance=ExtResource("3_h2yge")]
-position = Vector2(600, 550)
+[node name="Pin11" parent="Pin" unique_id=1676571077 instance=ExtResource("3_h2yge")]
+position = Vector2(500, 0)
 
-[node name="Pin12" parent="." unique_id=2099007388 instance=ExtResource("3_h2yge")]
-position = Vector2(650, 550)
+[node name="Pin12" parent="Pin" unique_id=2099007388 instance=ExtResource("3_h2yge")]
+position = Vector2(550, 0)
+
+[node name="Pin2" parent="." unique_id=1526158772 instance=ExtResource("3_h2yge")]
+position = Vector2(125, 510)
+
+[node name="Pin2" parent="Pin2" unique_id=1848460311 instance=ExtResource("3_h2yge")]
+position = Vector2(50, 0)
+
+[node name="Pin3" parent="Pin2" unique_id=1100211790 instance=ExtResource("3_h2yge")]
+position = Vector2(100, 0)
+
+[node name="Pin4" parent="Pin2" unique_id=1124159013 instance=ExtResource("3_h2yge")]
+position = Vector2(150, 0)
+
+[node name="Pin5" parent="Pin2" unique_id=1273499334 instance=ExtResource("3_h2yge")]
+position = Vector2(200, 0)
+
+[node name="Pin6" parent="Pin2" unique_id=851549854 instance=ExtResource("3_h2yge")]
+position = Vector2(250, 0)
+
+[node name="Pin7" parent="Pin2" unique_id=1004343421 instance=ExtResource("3_h2yge")]
+position = Vector2(300, 0)
+
+[node name="Pin8" parent="Pin2" unique_id=1354478365 instance=ExtResource("3_h2yge")]
+position = Vector2(350, 0)
+
+[node name="Pin9" parent="Pin2" unique_id=1790499487 instance=ExtResource("3_h2yge")]
+position = Vector2(400, 0)
+
+[node name="Pin10" parent="Pin2" unique_id=1345434824 instance=ExtResource("3_h2yge")]
+position = Vector2(450, 0)
+
+[node name="Pin11" parent="Pin2" unique_id=148875779 instance=ExtResource("3_h2yge")]
+position = Vector2(500, 0)
+
+[node name="Pin3" parent="." unique_id=1409571063 instance=ExtResource("3_h2yge")]
+position = Vector2(150, 470)
+
+[node name="Pin2" parent="Pin3" unique_id=72980117 instance=ExtResource("3_h2yge")]
+position = Vector2(50, 0)
+
+[node name="Pin3" parent="Pin3" unique_id=279687463 instance=ExtResource("3_h2yge")]
+position = Vector2(100, 0)
+
+[node name="Pin4" parent="Pin3" unique_id=537091746 instance=ExtResource("3_h2yge")]
+position = Vector2(150, 0)
+
+[node name="Pin5" parent="Pin3" unique_id=377922691 instance=ExtResource("3_h2yge")]
+position = Vector2(200, 0)
+
+[node name="Pin6" parent="Pin3" unique_id=1081974247 instance=ExtResource("3_h2yge")]
+position = Vector2(250, 0)
+
+[node name="Pin7" parent="Pin3" unique_id=1870358763 instance=ExtResource("3_h2yge")]
+position = Vector2(300, 0)
+
+[node name="Pin8" parent="Pin3" unique_id=885800077 instance=ExtResource("3_h2yge")]
+position = Vector2(350, 0)
+
+[node name="Pin9" parent="Pin3" unique_id=604979250 instance=ExtResource("3_h2yge")]
+position = Vector2(400, 0)
+
+[node name="Pin10" parent="Pin3" unique_id=275508139 instance=ExtResource("3_h2yge")]
+position = Vector2(450, 0)
+
+[node name="Pin4" parent="." unique_id=501804592 instance=ExtResource("3_h2yge")]
+position = Vector2(175, 430)
+
+[node name="Pin2" parent="Pin4" unique_id=333207917 instance=ExtResource("3_h2yge")]
+position = Vector2(50, 0)
+
+[node name="Pin3" parent="Pin4" unique_id=1744262609 instance=ExtResource("3_h2yge")]
+position = Vector2(100, 0)
+
+[node name="Pin4" parent="Pin4" unique_id=691968024 instance=ExtResource("3_h2yge")]
+position = Vector2(150, 0)
+
+[node name="Pin5" parent="Pin4" unique_id=1080706965 instance=ExtResource("3_h2yge")]
+position = Vector2(200, 0)
+
+[node name="Pin6" parent="Pin4" unique_id=1664391912 instance=ExtResource("3_h2yge")]
+position = Vector2(250, 0)
+
+[node name="Pin7" parent="Pin4" unique_id=1512795766 instance=ExtResource("3_h2yge")]
+position = Vector2(300, 0)
+
+[node name="Pin8" parent="Pin4" unique_id=690199117 instance=ExtResource("3_h2yge")]
+position = Vector2(350, 0)
+
+[node name="Pin9" parent="Pin4" unique_id=2023904622 instance=ExtResource("3_h2yge")]
+position = Vector2(400, 0)
+
+[node name="Pin5" parent="." unique_id=685198611 instance=ExtResource("3_h2yge")]
+position = Vector2(200, 390)
+
+[node name="Pin2" parent="Pin5" unique_id=21271181 instance=ExtResource("3_h2yge")]
+position = Vector2(50, 0)
+
+[node name="Pin3" parent="Pin5" unique_id=2036886947 instance=ExtResource("3_h2yge")]
+position = Vector2(100, 0)
+
+[node name="Pin4" parent="Pin5" unique_id=17745221 instance=ExtResource("3_h2yge")]
+position = Vector2(150, 0)
+
+[node name="Pin5" parent="Pin5" unique_id=467500108 instance=ExtResource("3_h2yge")]
+position = Vector2(200, 0)
+
+[node name="Pin6" parent="Pin5" unique_id=399684198 instance=ExtResource("3_h2yge")]
+position = Vector2(250, 0)
+
+[node name="Pin7" parent="Pin5" unique_id=1049122095 instance=ExtResource("3_h2yge")]
+position = Vector2(300, 0)
+
+[node name="Pin8" parent="Pin5" unique_id=225336806 instance=ExtResource("3_h2yge")]
+position = Vector2(350, 0)
+
+[node name="Pin6" parent="." unique_id=315626757 instance=ExtResource("3_h2yge")]
+position = Vector2(225, 350)
+
+[node name="Pin2" parent="Pin6" unique_id=53694759 instance=ExtResource("3_h2yge")]
+position = Vector2(50, 0)
+
+[node name="Pin3" parent="Pin6" unique_id=2016102305 instance=ExtResource("3_h2yge")]
+position = Vector2(100, 0)
+
+[node name="Pin4" parent="Pin6" unique_id=1544881449 instance=ExtResource("3_h2yge")]
+position = Vector2(150, 0)
+
+[node name="Pin5" parent="Pin6" unique_id=1016217086 instance=ExtResource("3_h2yge")]
+position = Vector2(200, 0)
+
+[node name="Pin6" parent="Pin6" unique_id=1300257575 instance=ExtResource("3_h2yge")]
+position = Vector2(250, 0)
+
+[node name="Pin7" parent="Pin6" unique_id=1492840259 instance=ExtResource("3_h2yge")]
+position = Vector2(300, 0)
+
+[node name="Pin7" parent="." unique_id=753131447 instance=ExtResource("3_h2yge")]
+position = Vector2(250, 310)
+
+[node name="Pin2" parent="Pin7" unique_id=1346452694 instance=ExtResource("3_h2yge")]
+position = Vector2(50, 0)
+
+[node name="Pin3" parent="Pin7" unique_id=1547105540 instance=ExtResource("3_h2yge")]
+position = Vector2(100, 0)
+
+[node name="Pin4" parent="Pin7" unique_id=1371038806 instance=ExtResource("3_h2yge")]
+position = Vector2(150, 0)
+
+[node name="Pin5" parent="Pin7" unique_id=1750074304 instance=ExtResource("3_h2yge")]
+position = Vector2(200, 0)
+
+[node name="Pin6" parent="Pin7" unique_id=1629836355 instance=ExtResource("3_h2yge")]
+position = Vector2(250, 0)
+
+[node name="Pin8" parent="." unique_id=521115338 instance=ExtResource("3_h2yge")]
+position = Vector2(275, 270)
+
+[node name="Pin2" parent="Pin8" unique_id=1619671484 instance=ExtResource("3_h2yge")]
+position = Vector2(50, 0)
+
+[node name="Pin3" parent="Pin8" unique_id=1234917067 instance=ExtResource("3_h2yge")]
+position = Vector2(100, 0)
+
+[node name="Pin4" parent="Pin8" unique_id=449564468 instance=ExtResource("3_h2yge")]
+position = Vector2(150, 0)
+
+[node name="Pin5" parent="Pin8" unique_id=1907182051 instance=ExtResource("3_h2yge")]
+position = Vector2(200, 0)
+
+[node name="Pin9" parent="." unique_id=1380815526 instance=ExtResource("3_h2yge")]
+position = Vector2(300, 230)
+
+[node name="Pin2" parent="Pin9" unique_id=737589326 instance=ExtResource("3_h2yge")]
+position = Vector2(50, 0)
+
+[node name="Pin3" parent="Pin9" unique_id=1692974621 instance=ExtResource("3_h2yge")]
+position = Vector2(100, 0)
+
+[node name="Pin4" parent="Pin9" unique_id=423079248 instance=ExtResource("3_h2yge")]
+position = Vector2(150, 0)
+
+[node name="Pin10" parent="." unique_id=1576923667 instance=ExtResource("3_h2yge")]
+position = Vector2(325, 190)
+
+[node name="Pin3" parent="Pin10" unique_id=1420171132 instance=ExtResource("3_h2yge")]
+position = Vector2(100, 0)
+
+[node name="Manager" type="Node" parent="." unique_id=2064361614]
+script = ExtResource("6_272bh")
+
+[node name="MoneyLabel" type="Label" parent="." unique_id=1125887569]
+offset_left = 860.0
+offset_top = 111.0
+offset_right = 900.0
+offset_bottom = 134.0
+
+[node name="CooldownLabel" type="Label" parent="." unique_id=1861701731]
+offset_left = 940.0
+offset_top = 132.0
+offset_right = 980.0
+offset_bottom = 155.0
+
+[node name="DropBallButton" type="Button" parent="." unique_id=647787673]
+offset_left = 860.0
+offset_top = 132.0
+offset_right = 940.0
+offset_bottom = 163.0
+text = "Drop Ball"
+
+[node name="DecreaseCooldownButton" type="Button" parent="." unique_id=2093912760]
+offset_left = 860.0
+offset_top = 190.0
+offset_right = 868.0
+offset_bottom = 198.0
+text = "Decrease Cooldown
+	50$"
+
+[node name="CrazyModeButton" type="Button" parent="." unique_id=814474232]
+offset_left = 860.0
+offset_top = 300.0
+offset_right = 970.0
+offset_bottom = 354.0
+text = "CRAZY MODE
+	100$"
+
+[node name="DropBallPlayer" type="AudioStreamPlayer" parent="." unique_id=1166342482]
+stream = ExtResource("8_5vw27")
+
+[node name="CrazyModePlayer" type="AudioStreamPlayer" parent="." unique_id=2046730880]
+stream = ExtResource("9_kek77")
+
+[node name="DropBallTimer" type="Timer" parent="." unique_id=1091009788]
+one_shot = true
+
+[node name="CrazyModeTimer" type="Timer" parent="." unique_id=330914223]
+wait_time = 10.0
+one_shot = true
+
+[connection signal="input_event" from="SpawnArea" to="." method="_on_spawn_area_input_event"]
+[connection signal="pressed" from="DropBallButton" to="." method="_on_drop_ball_button_pressed"]
+[connection signal="pressed" from="DecreaseCooldownButton" to="." method="_on_decrease_cooldown_button_pressed"]
+[connection signal="pressed" from="CrazyModeButton" to="." method="_on_crazy_mode_button_pressed"]
+[connection signal="timeout" from="DropBallTimer" to="." method="_on_drop_ball_timer_timeout"]

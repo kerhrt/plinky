@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://qjrgjwvfelux"]
 
+[ext_resource type="Script" uid="uid://c7t002pmkuosc" path="res://ball.gd" id="1_41u45"]
 [ext_resource type="Texture2D" uid="uid://dqgoniow3bmq5" path="res://Assets/[CITYPNG.COM]Dragon Ball Z DBZ Crystal Ball 1 Star PNG - 2000x2000.png" id="1_x8fbi"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0xm2m"]
@@ -9,7 +10,11 @@ bounce = 0.5
 radius = 8.75
 
 [node name="RigidBody2D" type="RigidBody2D" unique_id=290157148]
+collision_layer = 2
+collision_mask = 5
 physics_material_override = SubResource("PhysicsMaterial_0xm2m")
+script = ExtResource("1_41u45")
+ball_value = 1.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1356523748]
 scale = Vector2(0.011874999, 0.011874999)
